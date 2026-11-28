@@ -6,6 +6,7 @@ node_modules/
 dist/
 */dist/
 *.tsbuildinfo
+.generated-schema.prisma
 
 # SQLite databases
 *.db
