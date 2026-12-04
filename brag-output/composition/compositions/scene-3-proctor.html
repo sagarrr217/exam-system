@@ -1,0 +1,366 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 130px;
+      font-family: "Inter", sans-serif;
+      color: #f8fafc;
+    }
+    .portal-shell {
+      width: 100%;
+      max-width: 1620px;
+      background: #111827;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+    .portal-header {
+      background: #0f172a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .step-pill {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(20, 184, 166, 0.18);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #5eead4;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .exam-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .save-pill {
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .strike-pill {
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .strike-pill-warn {
+      position: absolute;
+      top: 20px;
+      right: 196px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1.5px solid #f59e0b;
+      color: #fde68a;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .timer-pill {
+      padding: 8px 20px;
+      border-radius: 12px;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .portal-body {
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.5fr 0.9fr;
+      gap: 32px;
+    }
+    .q-card {
+      background: #0f172a;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .q-badge {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .q-prompt {
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #f8fafc;
+    }
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .opt-row {
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: #1e293b;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      font-size: 28px;
+      font-weight: 500;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .opt-row-active {
+      background: rgba(37, 99, 235, 0.25);
+      border-color: #60a5fa;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .palette-card {
+      background: #0f172a;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .palette-head {
+      font-size: 28px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .tile {
+      height: 54px;
+      border-radius: 10px;
+      background: #1e293b;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .tile-answered {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+    .guard-card {
+      background: #0f172a;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .guard-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .guard-sub {
+      font-size: 28px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+    .cursor-dot {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #3b82f6;
+      left: 420px;
+      top: 210px;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-3-proctor" data-width="1920" data-height="1080">
+    <div id="s3-shell" class="portal-shell">
+      <div class="portal-header">
+        <div class="header-left">
+          <span class="step-pill">STEP 02 · PROCTOR</span>
+          <span class="exam-title">CS-301 · Sample Candidate</span>
+        </div>
+        <div class="header-right">
+          <span id="s3-saved" class="save-pill">Saved &lt; 2s</span>
+          <span id="s3-strike-ok" class="strike-pill">Strikes 0/3</span>
+          <span id="s3-timer" class="timer-pill">44:58</span>
+        </div>
+      </div>
+
+      <div id="s3-strike-warn" class="strike-pill-warn" data-layout-allow-overlap="true">
+        Strikes 1/3
+      </div>
+
+      <div class="portal-body">
+        <div class="q-card">
+          <div class="q-meta">
+            <span class="q-badge">Question 1 of 10</span>
+            <span class="q-badge">Multiple Choice</span>
+          </div>
+          <div class="q-prompt">
+            Which HTTP status signals invalid bearer verification?
+          </div>
+          <div class="opt-list">
+            <div id="s3-opt-a" class="opt-row">
+              <span>A. 401 Unauthorized</span>
+              <span id="s3-opt-a-mark">Selected</span>
+            </div>
+            <div class="opt-row">
+              <span>B. 204 No Content</span>
+              <span></span>
+            </div>
+            <div class="opt-row">
+              <span>C. 302 Found</span>
+              <span></span>
+            </div>
+          </div>
+          <div id="s3-cursor" class="cursor-dot" data-layout-ignore="true"></div>
+        </div>
+
+        <div class="sidebar">
+          <div class="palette-card">
+            <div class="palette-head">Question Navigator</div>
+            <div class="palette-grid">
+              <div id="s3-t1" class="tile">1</div>
+              <div class="tile tile-answered">2</div>
+              <div class="tile tile-answered">3</div>
+              <div class="tile">4</div>
+              <div class="tile">5</div>
+              <div class="tile">6</div>
+              <div class="tile">7</div>
+              <div class="tile">8</div>
+              <div class="tile">9</div>
+              <div class="tile">10</div>
+            </div>
+          </div>
+
+          <div id="s3-guard" class="guard-card">
+            <div class="guard-title">Focus &amp; Browser Guard</div>
+            <div class="guard-sub">
+              Tab switch logged at 1/3 threshold without losing answers.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#s3-shell",
+      { opacity: 0, scale: 0.97, y: 20 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.48, ease: "power3.out" },
+      0.05,
+    );
+
+    // Cursor moves and selects Option A around local 1.59s (global 11.42s)
+    tl.fromTo(
+      "#s3-cursor",
+      { opacity: 0, x: 140, y: 90 },
+      { opacity: 1, x: 0, y: 0, duration: 0.65, ease: "power2.inOut" },
+      0.9,
+    );
+    tl.fromTo(
+      "#s3-opt-a",
+      { backgroundColor: "#1e293b", borderColor: "rgba(255, 255, 255, 0.12)" },
+      { backgroundColor: "rgba(37, 99, 235, 0.25)", borderColor: "#60a5fa", duration: 0.22, ease: "power2.out" },
+      1.6,
+    );
+    tl.fromTo(
+      "#s3-opt-a-mark",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.18, ease: "power2.out" },
+      1.6,
+    );
+    tl.fromTo(
+      "#s3-t1",
+      { backgroundColor: "#1e293b", borderColor: "rgba(255, 255, 255, 0.14)", color: "#cbd5e1" },
+      { backgroundColor: "rgba(16, 185, 129, 0.22)", borderColor: "#10b981", color: "#6ee7b7", duration: 0.25 },
+      1.75,
+    );
+
+    // beat-locked: 13.11s global (3.28s local) — simulated tab switch triggers Focus Guard cleanly without text ghosting
+    tl.fromTo("#s3-strike-ok", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.06 }, 3.16);
+    tl.fromTo(
+      "#s3-strike-warn",
+      { autoAlpha: 0, scale: 0.92 },
+      { autoAlpha: 1, scale: 1, duration: 0.18, ease: "back.out(1.4)" },
+      3.23,
+    );
+    tl.fromTo(
+      "#s3-guard",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" },
+      3.32,
+    );
+
+    // Smooth exit before 6.55s end
+    tl.fromTo(
+      "#s3-shell",
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -16, duration: 0.28, ease: "power3.in", immediateRender: false },
+      6.25,
+    );
+
+    window.__timelines["scene-3-proctor"] = tl;
+    tl.seek(0);
+  </script>
+</template>

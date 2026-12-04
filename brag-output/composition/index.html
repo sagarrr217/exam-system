@@ -1,0 +1,255 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Background","default":"#090E1A"},
+    {"id":"color-surface","type":"color","label":"Surface","default":"#111827"},
+    {"id":"color-ink","type":"color","label":"Text","default":"#F8FAFC"},
+    {"id":"color-accent","type":"color","label":"Accent Primary","default":"#3B82F6"},
+    {"id":"color-teal","type":"color","label":"Accent Teal","default":"#14B8A6"},
+    {"id":"color-success","type":"color","label":"Accent Success","default":"#10B981"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Inter"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #090e1a;
+        --color-surface: #111827;
+        --color-tray: #1e293b;
+        --color-ink: #f8fafc;
+        --color-ink-secondary: #cbd5e1;
+        --color-ink-muted: #94a3b8;
+        --color-accent: #3b82f6;
+        --color-teal: #14b8a6;
+        --color-success: #10b981;
+        --color-warning: #f59e0b;
+        --font-display: "Inter", sans-serif;
+        --font-serif: "Playfair Display", serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+        color: var(--color-ink);
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      .bg-stage {
+        position: absolute;
+        inset: 0;
+        background-color: var(--color-ground);
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 48px 48px;
+        z-index: 0;
+      }
+      .ambient-glow-cobalt {
+        position: absolute;
+        width: 960px;
+        height: 960px;
+        left: -180px;
+        top: -240px;
+        border-radius: 9999px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(59, 130, 246, 0) 68%);
+        z-index: 1;
+        pointer-events: none;
+      }
+      .ambient-glow-teal {
+        position: absolute;
+        width: 860px;
+        height: 860px;
+        right: -140px;
+        bottom: -220px;
+        border-radius: 9999px;
+        background: radial-gradient(circle, rgba(20, 184, 166, 0.18) 0%, rgba(20, 184, 166, 0) 68%);
+        z-index: 1;
+        pointer-events: none;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="22.93"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg-stage" data-layout-ignore="true"></div>
+      <div id="glow-cobalt" class="ambient-glow-cobalt" data-layout-ignore="true"></div>
+      <div id="glow-teal" class="ambient-glow-teal" data-layout-ignore="true"></div>
+
+      <div
+        id="scene-1-hook"
+        class="clip scene-host"
+        data-composition-id="scene-1-hook"
+        data-composition-src="compositions/scene-1-hook.html"
+        data-start="0"
+        data-duration="4.39"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="scene-2-author"
+        class="clip scene-host"
+        data-composition-id="scene-2-author"
+        data-composition-src="compositions/scene-2-author.html"
+        data-start="4.39"
+        data-duration="5.44"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="scene-3-proctor"
+        class="clip scene-host"
+        data-composition-id="scene-3-proctor"
+        data-composition-src="compositions/scene-3-proctor.html"
+        data-start="9.83"
+        data-duration="6.55"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="scene-4-evaluate"
+        class="clip scene-host"
+        data-composition-id="scene-4-evaluate"
+        data-composition-src="compositions/scene-4-evaluate.html"
+        data-start="16.38"
+        data-duration="6.55"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Background music bed (109.96 BPM) -->
+      <audio
+        id="bg-music"
+        class="clip"
+        data-start="0"
+        data-duration="22.93"
+        data-track-index="10"
+        data-volume="0.28"
+        data-fade-in="0.4"
+        data-fade-out="1.5"
+        src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"
+      ></audio>
+
+      <!-- Motion-matched UI & transition SFX on lane 11 (exact probed durations <= natural length) -->
+      <audio
+        id="sfx-intro-drop"
+        class="clip"
+        data-start="2.15"
+        data-duration="0.10"
+        data-track-index="11"
+        data-volume="0.50"
+        src="assets/sfx/interface/drop_001.ogg"
+      ></audio>
+      <audio
+        id="sfx-author-enter"
+        class="clip"
+        data-start="4.38"
+        data-duration="0.18"
+        data-track-index="11"
+        data-volume="0.50"
+        src="assets/sfx/impact/impactSoft_medium_001.ogg"
+      ></audio>
+      <audio
+        id="sfx-import-click"
+        class="clip"
+        data-start="8.70"
+        data-duration="0.01"
+        data-track-index="11"
+        data-volume="0.60"
+        src="assets/sfx/interface/click_003.ogg"
+      ></audio>
+      <audio
+        id="sfx-select-click"
+        class="clip"
+        data-start="11.42"
+        data-duration="0.01"
+        data-track-index="11"
+        data-volume="0.55"
+        src="assets/sfx/interface/click_003.ogg"
+      ></audio>
+      <audio
+        id="sfx-strike-toggle"
+        class="clip"
+        data-start="13.08"
+        data-duration="0.61"
+        data-track-index="11"
+        data-volume="0.55"
+        src="assets/sfx/interface/switch_007.ogg"
+      ></audio>
+      <audio
+        id="sfx-result-bell"
+        class="clip"
+        data-start="17.44"
+        data-duration="1.48"
+        data-track-index="11"
+        data-volume="0.50"
+        src="assets/sfx/impact/impactBell_heavy_000.ogg"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Gentle ambient drift across the background stage
+      tl.fromTo(
+        "#glow-cobalt",
+        { x: 0, y: 0, opacity: 0.78 },
+        { x: 180, y: 90, opacity: 0.95, duration: 11.4, ease: "sine.inOut" },
+        0,
+      );
+      tl.fromTo(
+        "#glow-cobalt",
+        { x: 180, y: 90, opacity: 0.95 },
+        { x: 40, y: 20, opacity: 0.75, duration: 11.4, ease: "sine.inOut", immediateRender: false },
+        11.4,
+      );
+      tl.fromTo(
+        "#glow-teal",
+        { x: 0, y: 0, opacity: 0.72 },
+        { x: -160, y: -80, opacity: 0.9, duration: 22.8, ease: "sine.inOut" },
+        0,
+      );
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

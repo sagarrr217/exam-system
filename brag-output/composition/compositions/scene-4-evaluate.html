@@ -1,0 +1,277 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 88px 140px;
+      font-family: "Inter", sans-serif;
+      color: #f8fafc;
+    }
+    .eval-stage {
+      width: 100%;
+      max-width: 1560px;
+      position: relative;
+      height: 760px;
+    }
+    .results-view {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .transcript-card {
+      background: #111827;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ring-pct {
+      position: absolute;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 52px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .transcript-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .step-badge {
+      align-self: flex-start;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .transcript-title {
+      font-size: 40px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.15;
+    }
+    .transcript-stats {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #cbd5e1;
+    }
+    .export-card {
+      background: #111827;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .export-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+    .export-copy {
+      font-size: 28px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+    .csv-pill {
+      align-self: flex-start;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1.5px solid rgba(96, 165, 250, 0.45);
+      color: #93c5fd;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .outro-view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 26px;
+    }
+    .outro-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .outro-shield {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.4);
+    }
+    .outro-brand {
+      font-size: 68px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #f8fafc;
+    }
+    .outro-brand .accent {
+      color: #60a5fa;
+    }
+    .outro-tagline {
+      font-size: 46px;
+      font-weight: 700;
+      color: #e2e8f0;
+      max-width: 1100px;
+      line-height: 1.2;
+    }
+    .outro-repo {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #93c5fd;
+      padding: 10px 24px;
+      border-radius: 9999px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-4-evaluate" data-width="1920" data-height="1080">
+    <div class="eval-stage">
+      <div id="s4-results" class="results-view">
+        <div class="transcript-card">
+          <div class="ring-wrap">
+            <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true">
+              <circle
+                cx="110"
+                cy="110"
+                r="88"
+                stroke="#1e293b"
+                stroke-width="18"
+                fill="none"
+              />
+              <circle
+                id="s4-ring"
+                cx="110"
+                cy="110"
+                r="88"
+                stroke="#10b981"
+                stroke-width="18"
+                stroke-linecap="round"
+                fill="none"
+                stroke-dasharray="552.92"
+                stroke-dashoffset="552.92"
+                transform="rotate(-90 110 110)"
+              />
+            </svg>
+            <span class="ring-pct">92%</span>
+          </div>
+          <div class="transcript-meta">
+            <div class="step-badge">STEP 03 · PASSED</div>
+            <div class="transcript-title">Instant Objective Grading</div>
+            <div class="transcript-stats">92 / 100 Score · 1 Focus Log</div>
+          </div>
+        </div>
+
+        <div id="s4-export" class="export-card">
+          <div class="export-title">Print-ready candidate transcripts &amp; CSV exports</div>
+          <div class="export-copy">
+            Itemized review with focus-loss trails.
+          </div>
+          <div class="csv-pill">results-CS301.csv</div>
+        </div>
+      </div>
+
+      <div id="s4-outro" class="outro-view">
+        <div class="outro-logo">
+          <div class="outro-shield" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="44" height="44" fill="none">
+              <path
+                d="M16 3.5L26 7.5V15.2C26 21.6 21.8 27 16 28.5C10.2 27 6 21.6 6 15.2V7.5L16 3.5Z"
+                stroke="#FFFFFF"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M11.5 16L14.5 19L20.8 12.5"
+                stroke="#FFFFFF"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div class="outro-brand">Exam<span class="accent">Secure</span></div>
+        </div>
+        <div class="outro-tagline">Two dedicated interfaces, one unified system.</div>
+        <div class="outro-repo">github.com/sagarrr217/exam-system</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#s4-results",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+      0.05,
+    );
+
+    // beat-locked: 17.47s global (1.09s local) — animate SVG circle to 92% (552.92 * 0.08 = 44.23)
+    tl.fromTo(
+      "#s4-ring",
+      { strokeDashoffset: 552.92 },
+      { strokeDashoffset: 44.23, duration: 0.9, ease: "power3.out" },
+      0.35,
+    );
+
+    tl.fromTo(
+      "#s4-export",
+      { opacity: 0, x: 20 },
+      { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" },
+      0.45,
+    );
+
+    // Staggered crossfade from results to final ExamSecure outro
+    tl.fromTo(
+      "#s4-results",
+      { autoAlpha: 1, y: 0 },
+      { autoAlpha: 0, y: -14, duration: 0.28, ease: "power3.in", immediateRender: false },
+      3.45,
+    );
+    tl.fromTo(
+      "#s4-outro",
+      { autoAlpha: 0, scale: 0.96 },
+      { autoAlpha: 1, scale: 1, duration: 0.45, ease: "power4.out" },
+      3.75,
+    );
+
+    window.__timelines["scene-4-evaluate"] = tl;
+    tl.seek(0);
+  </script>
+</template>

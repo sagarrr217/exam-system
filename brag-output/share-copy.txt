@@ -1,0 +1,1 @@
+Built ExamSecure — a dual-interface examination platform separating Gemini AI authoring from focus-monitored student testing. Generate 7 question modalities with 1-click import, sync student responses under 2s while logging tab switches, and export instant auto-graded transcripts straight to CSV.
